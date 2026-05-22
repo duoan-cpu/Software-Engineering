@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}核证管理 - 碳汇后台{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="bi bi-check2-circle text-success"></i> 农事记录核证</h3>
+    <span class="badge bg-warning p-2">待处理: {{ records|length }}</span>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>农户</th>
+                        <th>农事类型</th>
+                        <th>作业日期</th>
+                        <th>碳汇量(t)</th>
+                        <th>附件</th>
+                        <th>存证状态</th>
+                        <th>提交时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in records %}
+                    <tr>
+                        <td>{{ r.farmer_name }} ({{ r.username }})</td>
+                        <td><span class="badge bg-secondary">{{ r.activity_type }}</span></td>
+                        <td>{{ r.activity_date }}</td>
+                        <td>{{ "%.3f"|format(r.carbon_amount) }}</td>
+                        <td>
+                            {% if r.image_path %}
+                            <a href="{{ r.image_path }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-image"></i> 图片</a>
+                            {% endif %}
+                            {% if r.signature_path %}
+                            <a href="{{ r.signature_path }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pen"></i> 签名</a>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if r.status == 'approved' %}
+                                {% if r.block_hash %}
+                                    <span class="badge bg-info" title="{{ r.block_hash }}">已存证</span>
+                                    <button class="btn btn-sm btn-outline-secondary ms-1" onclick="verifyBlock('{{ r.block_hash }}', {{ r.id }})" title="验证存证">
+                                        <i class="bi bi-shield-check"></i>
+                                    </button>
+                                {% else %}
+                                    <span class="badge bg-secondary">未存证</span>
+                                {% endif %}
+                            {% elif r.status == 'pending' %}
+                                <span class="text-muted">-</span>
+                            {% else %}
+                                <span class="badge bg-danger">已打回</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ r.created_at.strftime('%m-%d %H:%M') if r.created_at else '' }}</td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <form method="POST" action="{{ url_for('admin.verify_action', record_id=r.id, action='approve') }}" style="display:inline;">
+                                    <button class="btn btn-success"><i class="bi bi-check-lg"></i> 通过</button>
+                                </form>
+                                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#rejectModal{{ r.id }}"><i class="bi bi-x-lg"></i> 打回</button>
+                            </div>
+                            <!-- 打回原因模态框 -->
+                            <div class="modal fade" id="rejectModal{{ r.id }}" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <form method="POST" action="{{ url_for('admin.verify_action', record_id=r.id, action='reject') }}" onsubmit="return handleRejectSubmit(this, {{ r.id }})">
+                                            <div class="modal-header">
+                                                <h5>填写打回原因</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <textarea name="reject_reason" class="form-control" rows="3" placeholder="例如：图片模糊、信息不符..." required></textarea>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                                                <button type="submit" class="btn btn-danger">确认打回</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="8" class="text-center py-5 text-muted">暂无待核证记录</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 强制清理所有遮罩和恢复body样式
+    function forceCleanBackdrop() {
+        document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+        document.body.classList.remove('modal-open');
+        document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
+    }
+
+    // 处理打回表单提交
+    function handleRejectSubmit(form, recordId) {
+        // 获取模态框元素并手动隐藏
+        const modalElement = document.getElementById(`rejectModal${recordId}`);
+        // 先关闭模态框
+        const modal = bootstrap.Modal.getInstance(modalElement);
+        if (modal) {
+            modal.hide();
+        }
+        
+        // 立即强制清理遮罩
+        forceCleanBackdrop();
+        
+        // 禁用提交按钮防重复
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="bi bi-hourglass-split"></i> 提交中...';
+        }
+        
+        // 延迟一小段时间后提交表单，确保遮罩清理完成
+        setTimeout(() => {
+            form.submit();
+        }, 50);
+        
+        // 阻止默认提交
+        return false;
+    }
+
+    // 监听所有模态框关闭事件，自动清理遮罩（兜底）
+    document.addEventListener('hidden.bs.modal', forceCleanBackdrop);
+    
+    // 页面加载完成后也清理一次（防止刷新前残留）
+    document.addEventListener('DOMContentLoaded', forceCleanBackdrop);
+
+    // 验证区块链存证
+    async function verifyBlock(hash, recordId) {
+        const resp = await fetch(`/api/verify_block?hash=${encodeURIComponent(hash)}&record_id=${recordId}`);
+        const data = await resp.json();
+        if (data.valid) {
+            alert('✅ 存证有效，数据未被篡改');
+        } else {
+            alert('❌ 存证无效或数据不一致');
+        }
+    }
+</script>
+{% endblock %}

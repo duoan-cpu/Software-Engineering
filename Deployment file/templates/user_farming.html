@@ -1,0 +1,370 @@
+{% extends "base.html" %}
+{% block title %}农事记录 - 智慧碳汇{% endblock %}
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+<style>
+    #cropModal .modal-body { text-align: center; }
+    #cropImage { max-width: 100%; max-height: 60vh; display: block; margin: 0 auto; }
+    .cropper-view-box, .cropper-face { border-radius: 0; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-5 mb-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 pt-3">
+                <h5><i class="bi bi-pencil-square text-success"></i> 添加农事记录</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data" id="farmingForm">
+                    <div class="mb-3">
+                        <label class="form-label">农事类型 *</label>
+                        <select name="activity_type" class="form-select" required>
+                            <option value="">-- 请选择 --</option>
+                            <option value="耕地">耕地</option>
+                            <option value="播种">播种</option>
+                            <option value="施肥">施肥</option>
+                            <option value="灌溉">灌溉</option>
+                            <option value="秸秆还田">秸秆还田</option>
+                            <option value="深翻">深翻</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">作业日期 *</label>
+                        <input type="date" name="activity_date" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">描述</label>
+                        <textarea name="description" class="form-control" rows="2" placeholder="可填写作业详情..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">上传现场照片</label>
+                        <input type="file" name="image" class="form-control" accept="image/*" id="imageInput">
+                        <img id="imagePreview" class="img-thumbnail mt-2" style="max-height:150px; display:none;">
+                        <input type="hidden" name="cropped_image_data" id="croppedImageData">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">手写签名</label>
+                        <div class="border rounded p-2 bg-light">
+                            <canvas id="signatureCanvas" width="400" height="150" style="width:100%; background:#fff; border:1px solid #ddd; border-radius:8px;"></canvas>
+                        </div>
+                        <div class="mt-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearSignature()">清除签名</button>
+                        </div>
+                        <input type="hidden" name="signature" id="signatureData">
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">提交记录</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0 pt-3 d-flex justify-content-between align-items-center">
+                <h5><i class="bi bi-list-ul text-success"></i> 历史农事记录</h5>
+                <button class="btn btn-outline-primary btn-sm" id="aiVisionBtn" data-bs-toggle="modal" data-bs-target="#aiVisionModal">
+                    <i class="bi bi-camera"></i> AI识别田间照片
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>类型</th>
+                                <th>日期</th>
+                                <th>碳汇(t)</th>
+                                <th>状态</th>
+                                <th>存证</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for r in records %}
+                            <tr>
+                                <td>{{ r.activity_type }}</td>
+                                <td>{{ r.activity_date }}</td>
+                                <td>{{ "%.3f"|format(r.carbon_amount) }}</td>
+                                <td>
+                                    {% if r.status == 'pending' %}
+                                        <span class="badge bg-warning">待核证</span>
+                                    {% elif r.status == 'approved' %}
+                                        <span class="badge bg-success">已通过</span>
+                                    {% else %}
+                                        <span class="badge bg-danger" title="{{ r.reject_reason or '未填写原因' }}">
+                                            已打回
+                                            {% if r.reject_reason %}
+                                                <br><small class="text-white-50">{{ r.reject_reason[:10] }}{% if r.reject_reason|length > 10 %}...{% endif %}</small>
+                                            {% endif %}
+                                        </span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if r.status == 'approved' %}
+                                        {% if r.block_hash %}
+                                            <i class="bi bi-shield-fill-check text-success fs-5" title="区块链存证: {{ r.block_hash }}"></i>
+                                        {% else %}
+                                            <i class="bi bi-shield text-muted fs-5" title="未存证"></i>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if r.image_path %}
+                                    <a href="{{ r.image_path }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-image"></i></a>
+                                    {% endif %}
+                                    {% if r.signature_path %}
+                                    <a href="{{ r.signature_path }}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pen"></i></a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 图片裁剪模态框 -->
+<div class="modal fade" id="cropModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-crop"></i> 裁剪图片</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <img id="cropImage" style="max-width: 100%;">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                <button type="button" class="btn btn-primary" id="cropConfirmBtn">确认裁剪</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI视觉识别模态框 -->
+<div class="modal fade" id="aiVisionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title"><i class="bi bi-robot"></i> AI农事识别结果</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <input type="file" id="aiImageInput" accept="image/*" class="form-control mb-3">
+                <div id="aiResult" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="mb-0"><span id="plantName">--</span></h6>
+                        <span class="text-muted">置信度 <span id="confidenceValue">0</span>%</span>
+                    </div>
+                    <div class="progress mb-3" style="height: 8px;">
+                        <div id="confidenceBar" class="progress-bar bg-success" role="progressbar" style="width: 0%;"></div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <div class="border rounded p-2">
+                                <small class="text-muted">农事类型</small>
+                                <h5 class="mb-0" id="activityType">--</h5>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-2">
+                                <small class="text-muted">碳汇效益（吨/亩）</small>
+                                <h5 class="mb-0" id="carbonBenefit">--</h5>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <div class="border rounded p-2">
+                                <small class="text-muted">合规性</small>
+                                <h6 class="mb-0" id="compliance">--</h6>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="border rounded p-2 bg-light">
+                                <small class="text-muted">碳汇潜力（未来可提升至）</small>
+                                <h6 class="mb-0 text-success" id="futurePotential">--</h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alert alert-info py-2">
+                        <i class="bi bi-lightbulb"></i> <span id="suggestion">--</span>
+                    </div>
+                    <div class="mt-2">
+                        <h6><i class="bi bi-bar-chart-steps"></i> 相似场景推荐</h6>
+                        <ul id="similarCasesList" class="list-unstyled small">
+                            <li>--</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="analyzeImage()">
+                    <i class="bi bi-camera"></i> 开始识别
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_scripts %}
+<script>
+    const canvas = document.getElementById('signatureCanvas');
+    const signaturePad = new SignaturePad(canvas, { backgroundColor: 'rgb(255,255,255)' });
+    
+    function clearSignature() { signaturePad.clear(); }
+    
+    let cropper = null;
+    const cropModal = new bootstrap.Modal(document.getElementById('cropModal'));
+    const imageInput = document.getElementById('imageInput');
+    const imagePreview = document.getElementById('imagePreview');
+    const croppedImageData = document.getElementById('croppedImageData');
+    const cropImage = document.getElementById('cropImage');
+    
+    imageInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (!file.type.startsWith('image/')) {
+            alert('请选择图片文件');
+            imageInput.value = '';
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            cropImage.src = event.target.result;
+            cropModal.show();
+            if (cropper) cropper.destroy();
+            cropper = new Cropper(cropImage, {
+                aspectRatio: NaN,
+                viewMode: 1,
+                autoCropArea: 0.8,
+                responsive: true,
+                background: false
+            });
+        };
+        reader.readAsDataURL(file);
+        imageInput.value = '';
+    });
+    
+    document.getElementById('cropConfirmBtn').addEventListener('click', function() {
+        if (!cropper) return;
+        const canvas = cropper.getCroppedCanvas({ width: 800, height: 800 });
+        if (canvas) {
+            imagePreview.src = canvas.toDataURL('image/jpeg', 0.9);
+            imagePreview.style.display = 'block';
+            canvas.toBlob(function(blob) {
+                const file = new File([blob], `cropped_${Date.now()}.jpg`, { type: 'image/jpeg' });
+                const dt = new DataTransfer();
+                dt.items.add(file);
+                imageInput.files = dt.files;
+                croppedImageData.value = canvas.toDataURL('image/jpeg', 0.9);
+            }, 'image/jpeg', 0.9);
+        }
+        cropModal.hide();
+        cropper.destroy();
+        cropper = null;
+    });
+    
+    document.getElementById('cropModal').addEventListener('hidden.bs.modal', function() {
+        if (cropper) { cropper.destroy(); cropper = null; }
+    });
+    
+    document.getElementById('farmingForm').addEventListener('submit', function(e) {
+        if (!signaturePad.isEmpty()) {
+            document.getElementById('signatureData').value = signaturePad.toDataURL();
+        }
+    });
+    
+    // 强制重置AI模态框所有内容
+    function resetAIModal() {
+        // 清空文件输入
+        const fileInput = document.getElementById('aiImageInput');
+        fileInput.value = '';
+        
+        // 隐藏结果区域
+        document.getElementById('aiResult').classList.add('d-none');
+        
+        // 重置所有占位文本
+        document.getElementById('plantName').innerText = '--';
+        document.getElementById('confidenceValue').innerText = '0';
+        document.getElementById('confidenceBar').style.width = '0%';
+        document.getElementById('activityType').innerText = '--';
+        document.getElementById('carbonBenefit').innerText = '--';
+        document.getElementById('compliance').innerText = '--';
+        document.getElementById('futurePotential').innerText = '--';
+        document.getElementById('suggestion').innerText = '--';
+        document.getElementById('similarCasesList').innerHTML = '<li>--</li>';
+    }
+    
+    // 监听模态框事件：完全关闭后重置
+    const aiModal = document.getElementById('aiVisionModal');
+    aiModal.addEventListener('hidden.bs.modal', resetAIModal);
+    
+    // 在模态框即将打开时也重置一次（双保险）
+    aiModal.addEventListener('show.bs.modal', resetAIModal);
+    
+    // 点击打开按钮时也重置
+    document.getElementById('aiVisionBtn').addEventListener('click', resetAIModal);
+    
+    // AI识别函数
+    async function analyzeImage() {
+        const fileInput = document.getElementById('aiImageInput');
+        if (!fileInput.files[0]) { alert('请选择图片'); return; }
+        const formData = new FormData();
+        formData.append('image', fileInput.files[0]);
+        
+        const resultDiv = document.getElementById('aiResult');
+        resultDiv.classList.add('d-none');
+        
+        const res = await fetch('/api/ai_vision', { method: 'POST', body: formData });
+        const data = await res.json();
+        
+        const plantName = data.plant_name;
+        const confidencePercent = Math.round((data.confidence || 0) * 100);
+        
+        document.getElementById('confidenceValue').innerText = confidencePercent;
+        document.getElementById('confidenceBar').style.width = confidencePercent + '%';
+        const bar = document.getElementById('confidenceBar');
+        bar.className = 'progress-bar ' + (confidencePercent >= 70 ? 'bg-success' : (confidencePercent >= 40 ? 'bg-warning' : 'bg-danger'));
+        
+        if (plantName === '非植物' || plantName === '未知植物') {
+            document.getElementById('plantName').innerText = '非植物';
+            document.getElementById('activityType').innerText = '--';
+            document.getElementById('carbonBenefit').innerText = '--';
+            document.getElementById('compliance').innerText = '--';
+            document.getElementById('futurePotential').innerText = '--';
+            document.getElementById('suggestion').innerText = '识别到非植物，请上传田间植物或农事场景照片。';
+            document.getElementById('similarCasesList').innerHTML = '<li>--</li>';
+        } else {
+            const displayPlant = plantName && plantName !== '非植物' && plantName !== '未知植物' ? plantName : data.activity;
+            document.getElementById('plantName').innerText = displayPlant;
+            document.getElementById('activityType').innerText = data.activity;
+            document.getElementById('carbonBenefit').innerText = data.carbon_benefit_per_mu.toFixed(4);
+            document.getElementById('compliance').innerText = data.compliance;
+            document.getElementById('futurePotential').innerText = data.future_potential.toFixed(4) + ' 吨/亩';
+            document.getElementById('suggestion').innerText = data.suggestion;
+            
+            const casesList = document.getElementById('similarCasesList');
+            casesList.innerHTML = '';
+            (data.similar_cases || []).forEach(c => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="bi bi-check-circle-fill text-success me-1"></i>${c}`;
+                casesList.appendChild(li);
+            });
+        }
+        
+        resultDiv.classList.remove('d-none');
+    }
+</script>
+{% endblock %}
+{% endblock %}

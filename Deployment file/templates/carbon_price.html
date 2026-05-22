@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>碳价行情 - 智汇碳田</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root { --primary-green: #1E8E3E; --primary-blue: #0F52BA; --bg-light: #f6faf7; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+        .navbar { padding: 1rem 0; background: rgba(255,255,255,0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.03); }
+        .navbar-brand { font-weight: 700; font-size: 1.6rem; color: var(--primary-green) !important; }
+        .navbar-brand span { color: var(--primary-blue); }
+        .nav-link { font-weight: 500; color: #333 !important; margin: 0 0.5rem; }
+        .nav-link:hover { color: var(--primary-green) !important; }
+        .btn-login { border: 1.5px solid var(--primary-green); color: var(--primary-green); font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .btn-login:hover { background: var(--primary-green); color: white !important; }
+        .btn-register { background: var(--primary-green); color: white; font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .page-header { background: linear-gradient(145deg, #f9fffb 0%, #eef9f1 100%); padding: 4rem 0 2rem; margin-bottom: 3rem; }
+        .section-title { font-weight: 700; font-size: 2.5rem; margin-bottom: 1rem; color: #1a2e1f; }
+        .price-card { border: none; border-radius: 24px; background: white; box-shadow: 0 12px 28px rgba(0,0,0,0.04); padding: 2rem; height: 100%; }
+        .price-large { font-size: 3.5rem; font-weight: 800; color: var(--primary-blue); }
+        .footer { background: #1a2e1f; color: #adb5bd; padding: 2.5rem 0; margin-top: 4rem; }
+        .footer a { color: #dee2e6; text-decoration: none; }
+        .analysis-img { border-radius: 20px; background: linear-gradient(145deg, #e8f5e9, #c8e6c9); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .analysis-img img { width: 100%; height: 100%; object-fit: contain; background: #f8fbf8; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}"><i class="bi bi-tree-fill" style="color: var(--primary-green);"></i> 智汇<span>碳田</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('process') }}">操作流程</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('research') }}">农业碳汇研究</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">其他</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('policy') }}">政策资讯</a></li>
+                        <li><a class="dropdown-item active" href="{{ url_for('carbon_price') }}">碳价行情</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('faq') }}">常见问题</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-login me-2">登录</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-register">注册</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="section-title">碳价行情</h1>
+        <p class="section-subtitle fs-5 text-secondary">全国碳市场实时行情与深度分析</p>
+    </div>
+</section>
+
+<section class="container mb-5">
+    <!-- 实时行情 -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="price-card text-center">
+                <h6 class="text-muted mb-3">全国碳市场配额 (CEA)</h6>
+                <div class="price-large">76.14</div>
+                <p class="mb-0">元/吨 <span class="text-success ms-2"><i class="bi bi-arrow-down-short"></i> -3.14%</span></p>
+                <small class="text-muted">数据日期：2026-04-21</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="price-card text-center">
+                <h6 class="text-muted mb-3">CCER 挂牌价格</h6>
+                <div class="price-large">52.50</div>
+                <p class="mb-0">元/吨 <span class="text-danger ms-2"><i class="bi bi-arrow-up-short"></i> +0.8%</span></p>
+                <small class="text-muted">数据日期：2026-04-21</small>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="price-card text-center">
+                <h6 class="text-muted mb-3">农业碳汇预估价格</h6>
+                <div class="price-large">48.00</div>
+                <p class="mb-0">元/吨 <span class="text-danger ms-2"><i class="bi bi-arrow-up-short"></i> +3.5%</span></p>
+                <small class="text-muted">基于试点项目估算</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- 趋势图与市场分析 -->
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="price-card">
+                <h5 class="fw-bold mb-4"><i class="bi bi-graph-up me-2 text-success"></i>近30天全国碳市场CEA价格走势</h5>
+                <canvas id="priceChart" height="100"></canvas>
+                <p class="text-muted small mt-3">* 数据来源于上海环境能源交易所，仅供参考。</p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="price-card">
+                <h5 class="fw-bold mb-3"><i class="bi bi-newspaper me-2 text-primary"></i>市场快讯</h5>
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item border-0 px-0">
+                        <h6 class="fw-bold">碳价震荡调整，成交量保持活跃</h6>
+                        <p class="small text-secondary">4月21日CEA收盘价76.14元/吨，较前一日下跌3.14%，挂牌协议交易成交量17.1万吨。</p>
+                        <small class="text-muted">2026-04-22</small>
+                    </div>
+                    <div class="list-group-item border-0 px-0">
+                        <h6 class="fw-bold">首个农业CCER项目公示</h6>
+                        <p class="small text-secondary">湖北水稻种植碳汇项目完成审定，预计年减排量2.1万吨，即将进入备案阶段。</p>
+                        <small class="text-muted">2026-04-18</small>
+                    </div>
+                    <div class="list-group-item border-0 px-0">
+                        <h6 class="fw-bold">湖北碳市场HBEA行情</h6>
+                        <p class="small text-secondary">2月湖北碳市场碳排放配额（HBEA）成交均价34.82元/吨，最后一个交易日收盘价36.70元/吨。</p>
+                        <small class="text-muted">2026-03-23</small>
+                    </div>
+                </div>
+                <div class="analysis-img mt-4" style="height: 160px;">
+                    <img src="{{ url_for('static', filename='images/carbon_trend.jpg') }}" alt="碳价趋势" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(145deg, #e8f5e9, #c8e6c9);">
+                        <i class="bi bi-bar-chart-line" style="font-size: 3rem;"></i>
+                        <span class="ms-3 fw-bold">碳价预测</span>
+                    </div>
+                </div>
+                <p class="mt-3 small text-secondary">机构预测：随着CCER重启和履约期临近，下半年碳价有望突破65元/吨。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 深度分析文章 -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="price-card">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <span class="badge bg-success mb-3">深度分析</span>
+                        <h4 class="fw-bold">农业碳汇为何成为碳市场新宠？——从试点到全国的路径展望</h4>
+                        <p class="text-secondary">随着湖北、广东等地农业碳普惠试点深入推进，农业碳汇正从小众走向主流。相比工业减排，农业碳汇具有成本低、协同效益多（土壤改良、生物多样性）等优势。据北京绿色交易所预测，到2030年，农业碳汇年交易规模有望突破50亿元。当前制约因素主要在于方法学缺位和MRV成本较高，而"智汇碳田"等数字化平台通过AI与区块链技术，正有效降低核证成本，为农业碳汇规模化铺平道路。</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <i class="bi bi-person-circle me-2"></i><span class="text-muted">碳市场分析师</span>
+                            <span class="mx-3">·</span>
+                            <i class="bi bi-calendar3 me-2"></i><span class="text-muted">2026-04-22</span>
+                            <span class="mx-3">·</span>
+                            <a href="https://www.cneeex.com/c/2026-04-01/497500.shtml" target="_blank" class="text-success fw-semibold">阅读原文 <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="analysis-img" style="height: 200px;">
+                            <img src="{{ url_for('static', filename='images/carbon_trend.jpg') }}" alt="碳市场分析" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(145deg, #e8f5e9, #c8e6c9);">
+                                <i class="bi bi-graph-up-arrow" style="font-size: 4rem;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h4 class="text-white fw-bold mb-3"><i class="bi bi-tree-fill"></i> 智汇碳田</h4>
+                <p class="text-secondary">科技赋能农业碳汇，让每一份绿色贡献都被看见。</p>
+            </div>
+            <div class="col-md-7 text-md-end">
+                <p><a href="{{ url_for('about') }}">关于我们</a> · <a href="{{ url_for('process') }}">操作流程</a> · <a href="{{ url_for('research') }}">碳汇研究</a> · <a href="{{ url_for('privacy') }}">隐私条款</a></p>
+                <p class="mt-4 text-secondary small">© 2026 智汇碳田 · 智慧农业碳汇与AI核证平台</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: Array.from({length: 30}, (_, i) => `${i+1}日`),
+            datasets: [{
+                label: 'CEA收盘价 (元/吨)',
+                data: [79.5, 79.8, 79.5, 80.0, 79.8, 80.2, 80.5, 80.0, 79.5, 79.0,
+                       78.5, 78.8, 78.0, 77.5, 77.8, 78.0, 78.5, 79.0, 79.5, 80.0,
+                       80.5, 80.8, 80.5, 80.0, 79.5, 79.0, 78.5, 78.0, 78.5, 79.0],
+                borderColor: '#0F52BA',
+                backgroundColor: 'rgba(15, 82, 186, 0.03)',
+                tension: 0.2,
+                fill: true,
+                pointBackgroundColor: '#1E8E3E',
+                pointRadius: 2,
+                pointHoverRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: { y: { min: 75, max: 82 } }
+        }
+    });
+</script>
+</body>
+</html>

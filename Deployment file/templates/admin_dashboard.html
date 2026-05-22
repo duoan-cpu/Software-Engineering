@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+{% block title %}管理大屏 - 碳汇后台{% endblock %}
+{% block extra_head %}
+<!-- 引入 ECharts 5 -->
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+    .scrolling-wrapper {
+        max-height: 220px;
+        overflow-y: auto;
+        padding-right: 5px;
+    }
+    .pending-item {
+        border-left: 4px solid #ffc107;
+        transition: background 0.2s;
+        cursor: pointer;
+    }
+    .pending-item:hover { background-color: #fff8e7; }
+    .map-container { height: 360px; width: 100%; }
+    .card-header { font-weight: 600; }
+    #provinceDetailCard {
+        background: linear-gradient(145deg, #ffffff 0%, #f8fbf9 100%);
+        border-radius: 16px;
+        transition: all 0.3s;
+    }
+    .detail-stat {
+        padding: 8px 0;
+    }
+    .detail-stat h6 {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-bottom: 5px;
+    }
+    .detail-stat h4 {
+        font-weight: 700;
+        margin-bottom: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold"><i class="bi bi-bar-chart-steps text-primary"></i> 数据总览大屏</h2>
+    <span class="text-muted"><i class="bi bi-clock"></i> 实时更新 {{ now.strftime('%H:%M') if now else '' }}</span>
+</div>
+
+<!-- 核心指标卡片 -->
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-primary bg-opacity-10 h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-people-fill fs-1 text-primary me-3"></i>
+                    <div>
+                        <h6 class="text-muted">农户总数</h6>
+                        <h2 class="mb-0">{{ total_users }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-success bg-opacity-10 h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-cloud-sun-fill fs-1 text-success me-3"></i>
+                    <div>
+                        <h6 class="text-muted">总碳汇量 (t)</h6>
+                        <h2 class="mb-0">{{ "%.2f"|format(total_carbon) }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-warning bg-opacity-10 h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-hourglass-split fs-1 text-warning me-3"></i>
+                    <div>
+                        <h6 class="text-muted">待核证记录</h6>
+                        <h2 class="mb-0">{{ pending_count }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card border-0 shadow-sm bg-info bg-opacity-10 h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-check-circle-fill fs-1 text-info me-3"></i>
+                    <div>
+                        <h6 class="text-muted">核证通过率</h6>
+                        <h2 class="mb-0">{{ pass_rate }}%</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 第一行：地图热力图 + 待办轮播 -->
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                <h5><i class="bi bi-geo-alt-fill text-danger"></i> 全国碳汇热力分布</h5>
+                <div>
+                    <span class="badge bg-primary text-white me-2" id="selectedProvinceDisplay">👆 点击省份查看详情</span>
+                    <span class="badge bg-light text-dark">真实数据展示</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div id="chinaMap" class="map-container"></div>
+                <!-- 省份详情卡片（点击后显示） -->
+                <div id="provinceDetailCard" class="mt-3 p-3 border border-success" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 class="mb-0" id="detailProvinceName">-</h5>
+                        <button type="button" class="btn-close" onclick="document.getElementById('provinceDetailCard').style.display='none'; myChart.dispatchAction({ type: 'downplay', seriesIndex: 0 });"></button>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-4 detail-stat">
+                            <h6><i class="bi bi-cloud-sun-fill text-success"></i> 总碳汇量</h6>
+                            <h4 class="text-success" id="detailCarbon">0.00</h4>
+                            <small class="text-muted">吨 CO₂e</small>
+                        </div>
+                        <div class="col-4 detail-stat">
+                            <h6><i class="bi bi-person-fill text-primary"></i> 参与农户</h6>
+                            <h4 class="text-primary" id="detailFarmers">0</h4>
+                            <small class="text-muted">户</small>
+                        </div>
+                        <div class="col-4 detail-stat">
+                            <h6><i class="bi bi-check-circle-fill text-warning"></i> 核证记录</h6>
+                            <h4 class="text-warning" id="detailRecords">0</h4>
+                            <small class="text-muted">条</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                <h5><i class="bi bi-list-check text-warning"></i> 待办核证轮播</h5>
+                <a href="{{ url_for('admin.verify') }}" class="btn btn-sm btn-outline-primary">去核证 <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="card-body p-0">
+                <div class="scrolling-wrapper">
+                    {% if pending_records %}
+                        <div class="list-group list-group-flush">
+                        {% for rec in pending_records %}
+                            <div class="list-group-item pending-item py-3" onclick="window.location.href='{{ url_for('admin.verify') }}?focus={{ rec.id }}'">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1 fw-bold">{{ rec.farmer_name }}</h6>
+                                    <small class="text-muted">{{ rec.created_at.strftime('%m-%d %H:%M') }}</small>
+                                </div>
+                                <p class="mb-1">
+                                    <span class="badge bg-secondary">{{ rec.activity_type }}</span>
+                                    <span class="text-muted ms-2">{{ rec.activity_date }}</span>
+                                </p>
+                            </div>
+                        {% endfor %}
+                        </div>
+                        <div class="text-center py-2 small text-muted">
+                            <i class="bi bi-arrow-repeat"></i> 滚动更新中
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5 text-muted">
+                            <i class="bi bi-check-circle-fill fs-1 text-success"></i>
+                            <p class="mt-2">暂无待核证记录</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 第二行：碳汇趋势图 -->
+<div class="row">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0">
+                <h5><i class="bi bi-activity"></i> 近7天碳汇趋势</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="adminTrendChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_scripts %}
+<script>
+    (async function() {
+        // 趋势柱状图
+        const trend = {{ trend | tojson }};
+        const ctx = document.getElementById('adminTrendChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: trend.map(d => d.day),
+                datasets: [{
+                    label: '碳汇量 (吨)',
+                    data: trend.map(d => d.amount),
+                    backgroundColor: '#1E8E3E',
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        // 中国地图热力图
+        const mapData = {{ map_data | tojson }};
+        const chartDom = document.getElementById('chinaMap');
+        const myChart = echarts.init(chartDom);
+        window.myChart = myChart;   // 挂载到全局以便外部关闭高亮
+
+        // 使用阿里云 DataV 的中国 GeoJSON
+        const chinaGeoJsonUrl = "{{ url_for('static', filename='china.json') }}";
+        
+        try {
+            const response = await fetch(chinaGeoJsonUrl);
+            const geoJson = await response.json();
+            
+            // 注册地图
+            echarts.registerMap('china', geoJson);
+            
+            const option = {
+                tooltip: {
+                    trigger: 'item',
+                    formatter: '{b}<br/>碳汇量: {c} 吨'
+                },
+                visualMap: {
+                    min: 0,
+                    max: Math.max(...mapData.map(d => d.value), 1),
+                    calculable: true,
+                    inRange: { color: ['#e0f3e8', '#1E8E3E', '#0F52BA'] },
+                    text: ['高', '低'],
+                    textStyle: { color: '#333' }
+                },
+                series: [{
+                    name: '碳汇分布',
+                    type: 'map',
+                    map: 'china',
+                    roam: false,
+                    label: { 
+                        show: true, 
+                        fontSize: 10, 
+                        color: '#333',
+                        formatter: function(params) {
+                            const nameMap = {
+                                '北京': '京', '天津': '津', '上海': '沪', '重庆': '渝',
+                                '河北': '冀', '山西': '晋', '辽宁': '辽', '吉林': '吉',
+                                '黑龙江': '黑', '江苏': '苏', '浙江': '浙', '安徽': '皖',
+                                '福建': '闽', '江西': '赣', '山东': '鲁', '河南': '豫',
+                                '湖北': '鄂', '湖南': '湘', '广东': '粤', '海南': '琼',
+                                '四川': '川', '贵州': '黔', '云南': '滇', '陕西': '陕',
+                                '甘肃': '甘', '青海': '青', '台湾': '台', '内蒙古': '蒙',
+                                '广西': '桂', '西藏': '藏', '宁夏': '宁', '新疆': '新',
+                                '香港': '港', '澳门': '澳'
+                            };
+                            return nameMap[params.name] || params.name;
+                        }
+                    },
+                    emphasis: { label: { show: true } },
+                    data: mapData
+                }]
+            };
+            myChart.setOption(option);
+            
+            // ========== 省份点击事件：获取详情并展示 ==========
+            myChart.on('click', function(params) {
+                if (params.componentType === 'series' && params.name) {
+                    const provinceName = params.name;
+                    fetchProvinceStats(provinceName);
+                    
+                    // 高亮选中的省份
+                    myChart.dispatchAction({
+                        type: 'highlight',
+                        seriesIndex: 0,
+                        name: provinceName
+                    });
+                }
+            });
+            
+            // 点击空白区域取消高亮并隐藏详情卡片
+            myChart.on('click', function(params) {
+                if (params.componentType !== 'series') {
+                    myChart.dispatchAction({ type: 'downplay', seriesIndex: 0 });
+                    document.getElementById('provinceDetailCard').style.display = 'none';
+                    document.getElementById('selectedProvinceDisplay').innerText = '👆 点击省份查看详情';
+                }
+            });
+            
+        } catch (e) {
+            console.error('地图加载失败:', e);
+            chartDom.innerHTML = '<div class="alert alert-warning m-3">地图数据加载失败，请检查网络或刷新重试</div>';
+        }
+
+        // 获取省份统计数据并更新UI
+        async function fetchProvinceStats(province) {
+            try {
+                const resp = await fetch(`/api/province_stats/${encodeURIComponent(province)}`);
+                const data = await resp.json();
+                
+                // 更新右上角标签
+                document.getElementById('selectedProvinceDisplay').innerHTML = 
+                    `${province} 🌱 ${data.total_carbon} 吨 · 👨‍🌾 ${data.farmer_count}户`;
+                
+                // 显示详情卡片并填充数据
+                const card = document.getElementById('provinceDetailCard');
+                card.style.display = 'block';
+                document.getElementById('detailProvinceName').innerText = province;
+                document.getElementById('detailCarbon').innerText = data.total_carbon.toFixed(2);
+                document.getElementById('detailFarmers').innerText = data.farmer_count;
+                document.getElementById('detailRecords').innerText = data.records_count;
+            } catch (e) {
+                console.error('获取省份数据失败', e);
+                alert('获取省份详情失败，请稍后重试');
+            }
+        }
+
+        // 响应式调整
+        window.addEventListener('resize', () => myChart.resize());
+    })();
+</script>
+{% endblock %}
+{% endblock %}

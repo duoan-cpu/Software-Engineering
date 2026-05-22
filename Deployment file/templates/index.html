@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智汇碳田 - 智慧农业碳汇与AI核证平台</title>
+    <!-- Bootstrap 5 + Font Awesome + Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #1E8E3E;
+            --primary-blue: #0F52BA;
+            --bg-light: #f6faf7;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+        }
+        /* 导航栏 */
+        .navbar {
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.03);
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--primary-green) !important;
+        }
+        .navbar-brand span {
+            color: var(--primary-blue);
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #333 !important;
+            margin: 0 0.5rem;
+        }
+        .nav-link:hover {
+            color: var(--primary-green) !important;
+        }
+        .btn-login {
+            border: 1.5px solid var(--primary-green);
+            color: var(--primary-green);
+            font-weight: 600;
+            padding: 0.5rem 1.8rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+        .btn-login:hover {
+            background: var(--primary-green);
+            color: white !important;
+        }
+        .btn-register {
+            background: var(--primary-green);
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1.8rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+            border: 1.5px solid var(--primary-green);
+        }
+        .btn-register:hover {
+            background: #147a31;
+            border-color: #147a31;
+            color: white;
+        }
+
+        /* Hero 区域 */
+        .hero {
+            padding: 4rem 0 3rem;
+            background: linear-gradient(145deg, #f9fffb 0%, #eef9f1 100%);
+            border-bottom: 1px solid rgba(30,142,62,0.08);
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.3;
+            color: #1a2e1f;
+        }
+        .hero h1 .green {
+            color: var(--primary-green);
+        }
+        .hero .lead {
+            font-size: 1.2rem;
+            color: #4a5e4e;
+            margin: 1.5rem 0 2rem;
+        }
+        .btn-primary-custom {
+            background: var(--primary-green);
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            border: none;
+            box-shadow: 0 8px 20px rgba(30,142,62,0.25);
+            transition: all 0.2s;
+        }
+        .btn-primary-custom:hover {
+            background: #147a31;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(30,142,62,0.3);
+        }
+        .btn-outline-custom {
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            font-weight: 600;
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            background: transparent;
+            margin-left: 1rem;
+            transition: all 0.2s;
+        }
+        .btn-outline-custom:hover {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* 科普速递卡片 */
+        .section-title {
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 2.5rem;
+            color: #1a2e1f;
+        }
+        .card-news {
+            border: none;
+            border-radius: 24px;
+            background: white;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+            height: 100%;
+        }
+        .card-news:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 40px rgba(0,0,0,0.08);
+        }
+        .card-news .badge-green {
+            background: rgba(30,142,62,0.1);
+            color: var(--primary-green);
+            font-weight: 600;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+        }
+
+        /* 视频区域 */
+        .video-card {
+            border: none;
+            border-radius: 24px;
+            background: white;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+            overflow: hidden;
+        }
+        .video-card video {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 24px 24px 0 0;
+        }
+        .video-card .video-body {
+            padding: 1.5rem 2rem;
+            background: white;
+        }
+
+        /* 智能咨询入口卡片 */
+        .ai-card {
+            background: linear-gradient(135deg, #0F52BA 0%, #1E8E3E 100%);
+            border-radius: 32px;
+            padding: 3rem 2.5rem;
+            color: white;
+            box-shadow: 0 30px 40px rgba(15,82,186,0.2);
+        }
+        .ai-card h3 {
+            font-weight: 700;
+            font-size: 2rem;
+        }
+        .btn-light-custom {
+            background: white;
+            color: var(--primary-blue);
+            font-weight: 700;
+            padding: 0.9rem 2.5rem;
+            border-radius: 60px;
+            border: none;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+        }
+        .btn-light-custom:hover {
+            background: #f0f0f0;
+            transform: scale(1.02);
+        }
+
+        /* 页脚 */
+        .footer {
+            background: #1a2e1f;
+            color: #adb5bd;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+        }
+        .footer a {
+            color: #dee2e6;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            color: white;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .btn-outline-custom { margin-left: 0; margin-top: 1rem; }
+        }
+
+        /* 轮播图图片适配 */
+        .carousel-item img {
+            height: 360px;
+            object-fit: contain;
+            background: #eaf5ea;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">
+            <i class="bi bi-tree-fill" style="color: var(--primary-green);"></i> 
+            智汇<span>碳田</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="{{ url_for('index') }}">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('process') }}">操作流程</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('research') }}">农业碳汇研究</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">其他</a>
+                    <ul class="dropdown-menu border-0 shadow">
+                        <li><a class="dropdown-item" href="{{ url_for('policy') }}">政策资讯</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('carbon_price') }}">碳价行情</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('faq') }}">常见问题</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-login me-2">登录</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-register">注册</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero 主视觉 -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1>
+                    让每一次农事<br>
+                    <span class="green">都算“碳”</span>，让绿色<br>
+                    成为丰收的底色
+                </h1>
+                <p class="lead">
+                    基于AI视觉识别与区块链存证，<br>
+                    为农户提供一站式碳汇核算与核证服务。
+                </p>
+                <div>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-primary-custom">开启碳汇之旅 <i class="bi bi-arrow-right ms-1"></i></a>
+                    <a href="{{ url_for('process') }}" class="btn btn-outline-custom">了解操作流程</a>
+                </div>
+                <div class="mt-4 d-flex align-items-center">
+                    <div class="d-flex -space-x-2">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%231E8E3E'/%3E%3Ctext x='50' y='72' font-size='50' text-anchor='middle' fill='white'%3E🌱%3C/text%3E%3C/svg%3E" class="rounded-circle border border-white border-2" style="width: 48px;" alt="用户头像示意">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%230F52BA'/%3E%3Ctext x='50' y='72' font-size='50' text-anchor='middle' fill='white'%3E👨‍🌾%3C/text%3E%3C/svg%3E" class="rounded-circle border border-white border-2 ms-2" style="width: 48px; margin-left: -10px;" alt="用户头像示意">
+                    </div>
+                    <span class="ms-3 text-muted"><strong>200+</strong> 农户已加入</span>
+                </div>
+            </div>
+            <div class="col-lg-6 d-none d-lg-block">
+                <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    <div class="carousel-inner rounded-4 shadow-lg">
+                        <div class="carousel-item active">
+                            <img src="{{ url_for('static', filename='images/carousel_1.jpg') }}" class="d-block w-100" alt="AI识别示意" style="height: 360px; object-fit: contain; background: #eaf5ea;" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'600\' height=\'400\' viewBox=\'0 0 600 400\'%3E%3Crect width=\'600\' height=\'400\' fill=\'%23d4edda\' rx=\'30\'/%3E%3Ccircle cx=\'200\' cy=\'150\' r=\'40\' fill=\'%231E8E3E\' opacity=\'0.3\'/%3E%3Ctext x=\'300\' y=\'220\' font-size=\'36\' fill=\'%231E8E3E\' font-weight=\'bold\' text-anchor=\'middle\'%3EAI智能识别%3C/text%3E%3Ctext x=\'300\' y=\'270\' font-size=\'18\' fill=\'%23333\' text-anchor=\'middle\'%3E田间拍照 · 秒级识别%3C/text%3E%3C/svg%3E';">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="{{ url_for('static', filename='images/carousel_2.jpg') }}" class="d-block w-100" alt="碳汇核算示意" style="height: 360px; object-fit: contain; background: #eaf5ea;" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'600\' height=\'400\' viewBox=\'0 0 600 400\'%3E%3Crect width=\'600\' height=\'400\' fill=\'%23e3f2fd\' rx=\'30\'/%3E%3Ccircle cx=\'450\' cy=\'120\' r=\'35\' fill=\'%230F52BA\' opacity=\'0.2\'/%3E%3Ctext x=\'300\' y=\'220\' font-size=\'36\' fill=\'%230F52BA\' font-weight=\'bold\' text-anchor=\'middle\'%3E碳汇自动核算%3C/text%3E%3Ctext x=\'300\' y=\'270\' font-size=\'18\' fill=\'%23333\' text-anchor=\'middle\'%3E系数标准 · 即时出结果%3C/text%3E%3C/svg%3E';">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="{{ url_for('static', filename='images/carousel_3.jpg') }}" class="d-block w-100" alt="数据大屏示意" style="height: 360px; object-fit: contain; background: #eaf5ea;" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'600\' height=\'400\' viewBox=\'0 0 600 400\'%3E%3Crect width=\'600\' height=\'400\' fill=\'%23fff3e0\' rx=\'30\'/%3E%3Crect x=\'100\' y=\'100\' width=\'400\' height=\'80\' fill=\'%23FFC107\' opacity=\'0.3\' rx=\'15\'/%3E%3Ctext x=\'300\' y=\'220\' font-size=\'36\' fill=\'%23e65100\' font-weight=\'bold\' text-anchor=\'middle\'%3E数据大屏%3C/text%3E%3Ctext x=\'300\' y=\'270\' font-size=\'18\' fill=\'%23333\' text-anchor=\'middle\'%3E实时监控 · 一图统览%3C/text%3E%3C/svg%3E';">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true" style="background-color: rgba(30,142,62,0.5); border-radius: 50%; padding: 20px;"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true" style="background-color: rgba(30,142,62,0.5); border-radius: 50%; padding: 20px;"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        var myCarousel = document.querySelector('#heroCarousel');
+                        if (myCarousel) {
+                            new bootstrap.Carousel(myCarousel, { interval: 3000, ride: 'carousel' });
+                        }
+                    });
+                </script>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 碳汇科普速递 -->
+<section class="container my-5 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="section-title"><i class="bi bi-newspaper text-success me-2"></i>碳汇科普速递</h2>
+        <a href="{{ url_for('research') }}" class="text-success fw-bold">更多 <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card-news p-4">
+                <span class="badge-green mb-3 d-inline-block">政策解读</span>
+                <h5 class="fw-bold mb-2">农业农村减排固碳实施方案</h5>
+                <p class="text-secondary">到2025年，农业减排固碳与粮食安全协同格局基本建立...</p>
+                <div class="d-flex align-items-center mt-3">
+                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>2026-04-15</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-news p-4">
+                <span class="badge-green mb-3 d-inline-block">技术前沿</span>
+                <h5 class="fw-bold mb-2">秸秆还田的碳汇潜力有多大？</h5>
+                <p class="text-secondary">每亩秸秆还田可固碳约0.03吨，配合深翻效果更佳...</p>
+                <div class="d-flex align-items-center mt-3">
+                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>2026-04-10</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card-news p-4">
+                <span class="badge-green mb-3 d-inline-block">碳交易动态</span>
+                <h5 class="fw-bold mb-2">全国碳市场碳价稳步上涨</h5>
+                <p class="text-secondary">4月全国碳市场均价达58元/吨，农业碳汇项目受关注...</p>
+                <div class="d-flex align-items-center mt-3">
+                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>2026-04-08</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 科普视频 + AI 助手（对齐优化） -->
+<section class="container my-5 py-4">
+    <div class="row g-4 align-items-stretch">
+        <!-- 左侧：科普视频 -->
+        <div class="col-lg-7 d-flex">
+            <div class="video-card w-100 d-flex flex-column">
+                <video controls poster="{{ url_for('static', filename='images/video_poster.jpg') }}" style="width: 100%; border-radius: 24px 24px 0 0; display: block;">
+                    <source src="{{ url_for('static', filename='videos/carbon_baike.mp4') }}" type="video/mp4">
+                    您的浏览器不支持 HTML5 视频播放，请升级浏览器。
+                </video>
+                <div class="video-body">
+                    <h4 class="fw-bold"><i class="bi bi-play-circle-fill text-success me-2"></i>百科讲解 · 什么是农业碳汇交易？</h4>
+                    <p class="text-secondary mb-0">1分钟了解碳汇概念、碳交易机制以及农户如何参与创收。</p>
+                </div>
+            </div>
+        </div>
+        <!-- 右侧：AI 助手卡片（垂直居中） -->
+        <div class="col-lg-5 d-flex">
+            <div class="ai-card w-100 d-flex flex-column justify-content-center">
+                <div>
+                    <h3 class="mb-3"><i class="bi bi-robot me-2"></i>AI助手「碳碳」随时为您服务</h3>
+                    <p class="lead text-white-75 mb-4">不懂农事算多少碳？想了解最新政策？<br>点一下，语音问答，秒级回复。</p>
+                    <button class="btn btn-light-custom" onclick="openAIChat()">
+                        <i class="bi bi-chat-dots me-2"></i>立即咨询
+                    </button>
+                    <p class="mt-3 small text-white-50">* 点击后右下角「碳碳」将为您提供专业解答</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h4 class="text-white fw-bold mb-3"><i class="bi bi-tree-fill"></i> 智汇碳田</h4>
+                <p class="text-secondary">科技赋能农业碳汇，让每一份绿色贡献都被看见。</p>
+                <p class="mt-3 small">咨询热线：400-123-4567<br>邮箱：contact@zhihuitantian.com</p>
+            </div>
+            <div class="col-md-7 text-md-end">
+                <p>
+                    <a href="{{ url_for('about') }}">关于我们</a> · 
+                    <a href="{{ url_for('process') }}">操作流程</a> · 
+                    <a href="{{ url_for('research') }}">碳汇研究</a> · 
+                    <a href="{{ url_for('privacy') }}">隐私条款</a>
+                </p>
+                <p class="mt-4 text-secondary small">© 2026 智汇碳田 · 智慧农业碳汇与AI核证平台</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function openAIChat() {
+        const chatWin = document.getElementById('chatWindow');
+        if (chatWin) {
+            chatWin.style.display = 'block';
+        } else {
+            alert('AI助手正在准备中，请先登录体验完整功能。');
+        }
+    }
+</script>
+</body>
+</html>

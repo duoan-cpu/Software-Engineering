@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}注册 - 智汇碳田{% endblock %}
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-lg-8 col-xl-7">
+        <div class="card shadow-lg border-0 overflow-hidden" style="border-radius: 32px; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(4px);">
+            <div class="card-header bg-transparent border-0 pt-5 pb-2 text-center">
+                <div class="mb-3">
+                    <i class="bi bi-person-plus-fill fs-1" style="color: var(--primary-green);"></i>
+                </div>
+                <h3 class="fw-bold" style="color: #1a2e1f;">创建新账户</h3>
+                <p class="text-muted">填写基本信息，开启碳汇之旅</p>
+            </div>
+            <div class="card-body p-4 p-lg-5">
+                <form method="POST">
+                    <!-- 第一行：用户名 + 密码 -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary text-uppercase">用户名 *</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0 rounded-start-4 ps-3" style="color: var(--primary-green);"><i class="bi bi-person"></i></span>
+                                <input type="text" name="username" class="form-control border-0 bg-light rounded-end-4 py-2 px-3" placeholder="请输入用户名" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary text-uppercase">密码 *</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-0 rounded-start-4 ps-3" style="color: var(--primary-green);"><i class="bi bi-lock"></i></span>
+                                <input type="password" name="password" class="form-control border-0 bg-light rounded-end-4 py-2 px-3" placeholder="至少6位" required>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 第二行：真实姓名 + 身份证 -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary text-uppercase">真实姓名 *</label>
+                            <input type="text" name="real_name" class="form-control border-0 bg-light rounded-4 py-2 px-4" placeholder="与身份证一致" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary text-uppercase">身份证号 *</label>
+                            <input type="text" name="id_card" class="form-control border-0 bg-light rounded-4 py-2 px-4" placeholder="18位" required>
+                        </div>
+                    </div>
+                    <!-- 第三行：种植面积 + 所在省份 -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary text-uppercase">种植面积(亩) *</label>
+                            <input type="number" step="0.01" name="plant_area" class="form-control border-0 bg-light rounded-4 py-2 px-4" placeholder="例如 10.5" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary text-uppercase">所在省份 *</label>
+                            <select name="province" class="form-select border-0 bg-light rounded-4 py-2 px-4" required>
+                                <option value="">-- 请选择 --</option>
+                                <option value="北京">北京</option><option value="天津">天津</option><option value="上海">上海</option><option value="重庆">重庆</option>
+                                <option value="河北">河北</option><option value="山西">山西</option><option value="辽宁">辽宁</option><option value="吉林">吉林</option>
+                                <option value="黑龙江">黑龙江</option><option value="江苏">江苏</option><option value="浙江">浙江</option><option value="安徽">安徽</option>
+                                <option value="福建">福建</option><option value="江西">江西</option><option value="山东">山东</option><option value="河南">河南</option>
+                                <option value="湖北">湖北</option><option value="湖南">湖南</option><option value="广东">广东</option><option value="海南">海南</option>
+                                <option value="四川">四川</option><option value="贵州">贵州</option><option value="云南">云南</option><option value="陕西">陕西</option>
+                                <option value="甘肃">甘肃</option><option value="青海">青海</option><option value="台湾">台湾</option><option value="内蒙古">内蒙古</option>
+                                <option value="广西">广西</option><option value="西藏">西藏</option><option value="宁夏">宁夏</option><option value="新疆">新疆</option>
+                                <option value="香港">香港</option><option value="澳门">澳门</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- 第四行：主要作物 -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small text-secondary text-uppercase">主要作物</label>
+                            <select name="crop_type" class="form-select border-0 bg-light rounded-4 py-2 px-4">
+                                <option value="水稻">水稻</option><option value="小麦">小麦</option><option value="玉米">玉米</option>
+                                <option value="大豆">大豆</option><option value="蔬菜">蔬菜</option><option value="果树">果树</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100 py-3 rounded-pill fw-bold shadow-sm" style="background: var(--primary-green); border: none; font-size: 1.1rem; transition: all 0.2s;">
+                        <span>注册新账户</span> <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                </form>
+                <div class="mt-4 text-center">
+                    <span class="text-secondary">已有账号？</span>
+                    <a href="{{ url_for('auth.login') }}" class="text-decoration-none fw-semibold ms-1" style="color: var(--primary-green);">立即登录 <i class="bi bi-chevron-right small"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

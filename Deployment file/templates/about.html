@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 智汇碳田</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-green: #1E8E3E; --primary-blue: #0F52BA; --bg-light: #f6faf7; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+        .navbar { padding: 1rem 0; background: rgba(255,255,255,0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.03); }
+        .navbar-brand { font-weight: 700; font-size: 1.6rem; color: var(--primary-green) !important; }
+        .navbar-brand span { color: var(--primary-blue); }
+        .nav-link { font-weight: 500; color: #333 !important; margin: 0 0.5rem; }
+        .nav-link:hover { color: var(--primary-green) !important; }
+        .nav-link.active { color: var(--primary-green) !important; border-bottom: 2px solid var(--primary-green); }
+        .btn-login { border: 1.5px solid var(--primary-green); color: var(--primary-green); font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .btn-login:hover { background: var(--primary-green); color: white !important; }
+        .btn-register { background: var(--primary-green); color: white; font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .page-header { background: linear-gradient(145deg, #f9fffb 0%, #eef9f1 100%); padding: 4rem 0 2rem; margin-bottom: 3rem; }
+        .section-title { font-weight: 700; font-size: 2.5rem; margin-bottom: 1rem; color: #1a2e1f; }
+        .card-team { border: none; border-radius: 24px; background: white; box-shadow: 0 12px 28px rgba(0,0,0,0.04); padding: 1.5rem 1rem; height: 100%; transition: transform 0.2s; }
+        .card-team:hover { transform: translateY(-5px); }
+        .card-team img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; border: 3px solid var(--primary-green); }
+        .footer { background: #1a2e1f; color: #adb5bd; padding: 2.5rem 0; margin-top: 4rem; }
+        .footer a { color: #dee2e6; text-decoration: none; }
+        /* 强制右侧列顶部对齐 */
+        .align-top-col { align-self: flex-start; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}">
+            <i class="bi bi-tree-fill" style="color: var(--primary-green);"></i> 
+            智汇<span>碳田</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">首页</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{{ url_for('about') }}">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('process') }}">操作流程</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('research') }}">农业碳汇研究</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">其他</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('policy') }}">政策资讯</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('carbon_price') }}">碳价行情</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('faq') }}">常见问题</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-login me-2">登录</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-register">注册</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="section-title">关于我们</h1>
+        <p class="section-subtitle fs-5 text-secondary">科技赋能农业碳汇，让每一份绿色贡献都被看见</p>
+    </div>
+</section>
+
+<section class="container">
+    <div class="row g-5">
+        <!-- 左侧内容 -->
+        <div class="col-lg-7">
+            <h3 class="fw-bold mb-4">我们的故事</h3>
+            <p class="lead">智汇碳田团队成立于2025年，由某国内知名高校的本科生联合组建，涵盖计算机科学与技术、农业资源与环境、经济管理等多个专业背景。</p>
+            <p>我们关注到，在国家“双碳”战略背景下，农业碳汇作为重要的固碳减排手段，面临着核算标准不统一、核证效率低下、数据信任缺失三大痛点。广大农户虽有低碳种植的意愿，却缺乏便捷、可信的碳汇计量工具；管理部门也急需高效、透明的核证手段。</p>
+            <p>为此，我们历时一年，自主研发了集<strong>AI视觉识别、区块链存证、大数据可视化</strong>于一体的智慧农业碳汇管理与核证平台——智汇碳田。系统支持农户通过手机拍照即可完成农事行为的智能识别与碳汇核算，管理员可通过可视化大屏实时掌握区域碳汇动态，核证通过的数据将自动上链存证，确保不可篡改。</p>
+            <p>目前，项目已获得国家级大学生创新创业训练计划立项，并在多个省份的农业合作社进行试点应用，累计服务农户200余户，核证碳汇量超过500吨。</p>
+            
+            <h4 class="fw-bold mt-5 mb-4">荣誉资质</h4>
+            <div class="row g-3">
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-patch-check-fill text-success fs-2 me-3"></i>
+                        <div>
+                            <h6 class="mb-0 fw-bold">国家级大创项目</h6>
+                            <small class="text-muted">2025年立项</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-trophy-fill text-warning fs-2 me-3"></i>
+                        <div>
+                            <h6 class="mb-0 fw-bold">省级科创竞赛金奖</h6>
+                            <small class="text-muted">2026年</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-file-earmark-code-fill text-primary fs-2 me-3"></i>
+                        <div>
+                            <h6 class="mb-0 fw-bold">软件著作权2项</h6>
+                            <small class="text-muted">已授权</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-newspaper text-info fs-2 me-3"></i>
+                        <div>
+                            <h6 class="mb-0 fw-bold">学术论文1篇</h6>
+                            <small class="text-muted">在投</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧内容：添加 align-self-start 强制顶部对齐 -->
+        <div class="col-lg-5 align-top-col">
+            <h4 class="fw-bold mb-4">核心团队</h4>
+            
+            <!-- 项目负责人 -->
+            <div class="card-team text-center mb-4">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='45' r='35' fill='%231E8E3E'/%3E%3Ccircle cx='50' cy='45' r='28' fill='%23FFFFFF' opacity='0.2'/%3E%3Ccircle cx='38' cy='38' r='5' fill='%23FFFFFF'/%3E%3Ccircle cx='62' cy='38' r='5' fill='%23FFFFFF'/%3E%3Cpath d='M40 55 Q50 65 60 55' stroke='%23FFFFFF' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" alt="团队负责人">
+                <h5 class="fw-bold">项目负责人</h5>
+                <p class="text-muted mb-2">全栈开发 · 系统架构</p>
+                <p class="small">负责系统架构设计、AI模型训练与前后端集成</p>
+            </div>
+            
+            <!-- 四个成员卡片：每行两个 -->
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="card-team p-3 text-center h-100">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='45' r='30' fill='%230F52BA'/%3E%3Ctext x='50' y='60' font-size='40' text-anchor='middle' fill='white'%3E👩%3C/text%3E%3C/svg%3E" style="width: 80px; height: 80px;">
+                        <h6 class="fw-bold mt-2">前端工程师</h6>
+                        <p class="small text-muted">UI设计 · 交互体验</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card-team p-3 text-center h-100">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='45' r='30' fill='%23FFC107'/%3E%3Ctext x='50' y='60' font-size='40' text-anchor='middle' fill='white'%3E👨%3C/text%3E%3C/svg%3E" style="width: 80px; height: 80px;">
+                        <h6 class="fw-bold mt-2">后端工程师</h6>
+                        <p class="small text-muted">数据库 · 业务逻辑</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card-team p-3 text-center h-100">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='45' r='30' fill='%2317A2B8'/%3E%3Ctext x='50' y='60' font-size='40' text-anchor='middle' fill='white'%3E🌾%3C/text%3E%3C/svg%3E" style="width: 80px; height: 80px;">
+                        <h6 class="fw-bold mt-2">农业顾问</h6>
+                        <p class="small text-muted">碳汇核算 · 农学支持</p>
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="card-team p-3 text-center h-100">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='45' r='30' fill='%236C757D'/%3E%3Ctext x='50' y='60' font-size='40' text-anchor='middle' fill='white'%3E📊%3C/text%3E%3C/svg%3E" style="width: 80px; height: 80px;">
+                        <h6 class="fw-bold mt-2">数据分析师</h6>
+                        <p class="small text-muted">可视化 · 大屏设计</p>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="fw-bold mt-5 mb-3">联系方式</h5>
+            <div class="card border-0 shadow-sm p-4">
+                <p><i class="bi bi-envelope-fill text-success me-2"></i> contact@zhihuitantian.com</p>
+                <p><i class="bi bi-telephone-fill text-success me-2"></i> 400-123-4567</p>
+                <p><i class="bi bi-clock-fill text-success me-2"></i> 周一至周五 9:00 - 18:00</p>
+                <p class="text-muted small mt-2">* </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h4 class="text-white fw-bold mb-3"><i class="bi bi-tree-fill"></i> 智汇碳田</h4>
+                <p class="text-secondary">科技赋能农业碳汇，让每一份绿色贡献都被看见。</p>
+            </div>
+            <div class="col-md-7 text-md-end">
+                <p><a href="{{ url_for('about') }}">关于我们</a> · <a href="{{ url_for('process') }}">操作流程</a> · <a href="{{ url_for('research') }}">碳汇研究</a> · <a href="{{ url_for('privacy') }}">隐私条款</a></p>
+                <p class="mt-4 text-secondary small">© 2026 智汇碳田 · 智慧农业碳汇与AI核证平台</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

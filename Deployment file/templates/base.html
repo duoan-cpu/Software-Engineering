@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>{% block title %}智慧农业碳汇管理{% endblock %}</title>
+    <!-- Bootstrap 5 + Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Chart.js 用于碳汇图表 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* 移动端 AI 助手适配 */
+        .chat-window {
+            position: absolute;
+            bottom: 85px;
+            right: 0;
+            width: min(340px, calc(100vw - 40px));
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+            overflow: hidden;
+            border: 1px solid #e9ecef;
+        }
+        .chat-footer {
+            display: flex;
+            padding: 12px;
+            background: white;
+            border-top: 1px solid #eee;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .chat-footer input {
+            flex: 1 1 120px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            min-width: 0;
+        }
+        .chat-footer button {
+            background: var(--primary-green);
+            border: none;
+            color: white;
+            border-radius: 30px;
+            padding: 0 18px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        #voiceInputBtn {
+            border-color: #dee2e6;
+            padding: 0 8px;
+            background: white;
+            color: #333;
+            flex-shrink: 0;
+        }
+        @media (max-width: 480px) {
+            .chat-window {
+                width: calc(100vw - 30px);
+                right: 10px;
+                bottom: 75px;
+            }
+            .chat-footer input {
+                padding: 10px 12px;
+                font-size: 16px;
+            }
+            .chat-footer button {
+                padding: 0 16px;
+            }
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #1E8E3E, #157a32);">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i class="bi bi-tree-fill"></i> 智慧碳汇·AI核证
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    {% if session.user_id %}
+                        {% if session.role == 'admin' %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.dashboard') }}"><i class="bi bi-speedometer2"></i> 大屏</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.verify') }}"><i class="bi bi-check-circle"></i> 核证</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.manage_notices') }}"><i class="bi bi-megaphone"></i> 公告</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.export') }}"><i class="bi bi-download"></i> 导出</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('admin.logs') }}"><i class="bi bi-journal-text"></i> 日志</a></li>
+                        {% else %}
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('user.dashboard') }}"><i class="bi bi-grid"></i> 仪表盘</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('user.farming') }}"><i class="bi bi-calendar-check"></i> 农事记录</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('user.carbon') }}"><i class="bi bi-graph-up"></i> 碳汇管理</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('user.profile') }}"><i class="bi bi-person"></i> 我的资料</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('user.notices') }}"><i class="bi bi-bell"></i> 通知</a></li>
+                        {% endif %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.logout') }}"><i class="bi bi-box-arrow-right"></i> 退出</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.login') }}">登录</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ url_for('auth.register') }}">注册</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- AI助手“碳碳”悬浮组件 -->
+    <div id="ai-mascot">
+        <div class="mascot-ball" onclick="toggleChat()">
+            <img src="{{ url_for('static', filename='images/carbon_mascot.png') }}" alt="碳碳" id="mascotImg" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Ccircle cx=\'50\' cy=\'50\' r=\'45\' fill=\'%231E8E3E\'/%3E%3Ctext x=\'50\' y=\'70\' font-size=\'50\' text-anchor=\'middle\' fill=\'white\'%3E🌱%3C/text%3E%3C/svg%3E'">
+        </div>
+        <div class="chat-window" id="chatWindow" style="display: none;">
+            <div class="chat-header">
+                <span><i class="bi bi-robot"></i> 碳碳小助手</span>
+                <div>
+                    <button class="btn btn-sm btn-outline-light me-1" id="autoSpeakToggle" onclick="toggleAutoSpeak()" title="自动播报">
+                        <i class="bi bi-volume-up"></i>
+                    </button>
+                    <button class="btn-close btn-close-white" onclick="toggleChat()"></button>
+                </div>
+            </div>
+            <div class="chat-body" id="chatBody">
+                <div class="bot-msg" id="welcomeMsg">嗨！我是碳碳 🌱 有什么关于农业碳汇的问题都可以问我哦~</div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chatInput" placeholder="输入问题..." onkeypress="if(event.keyCode==13) sendMessage()">
+                <button class="btn btn-sm btn-outline-secondary" id="voiceInputBtn" onclick="startVoiceInput()" title="语音输入">
+                    <i class="bi bi-mic"></i>
+                </button>
+                <button class="btn btn-sm btn-success" onclick="sendMessage()">
+                    <i class="bi bi-send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

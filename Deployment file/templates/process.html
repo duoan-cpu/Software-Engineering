@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>操作流程 - 智汇碳田</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-green: #1E8E3E; --primary-blue: #0F52BA; --bg-light: #f6faf7; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+        .navbar { padding: 1rem 0; background: rgba(255,255,255,0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.03); }
+        .navbar-brand { font-weight: 700; font-size: 1.6rem; color: var(--primary-green) !important; }
+        .navbar-brand span { color: var(--primary-blue); }
+        .nav-link { font-weight: 500; color: #333 !important; margin: 0 0.5rem; }
+        .nav-link:hover { color: var(--primary-green) !important; }
+        .nav-link.active { color: var(--primary-green) !important; border-bottom: 2px solid var(--primary-green); }
+        .btn-login { border: 1.5px solid var(--primary-green); color: var(--primary-green); font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .btn-login:hover { background: var(--primary-green); color: white !important; }
+        .btn-register { background: var(--primary-green); color: white; font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .page-header { background: linear-gradient(145deg, #f9fffb 0%, #eef9f1 100%); padding: 4rem 0 2rem; margin-bottom: 3rem; }
+        .section-title { font-weight: 700; font-size: 2.5rem; margin-bottom: 1rem; color: #1a2e1f; }
+        .step-card { border: none; border-radius: 24px; background: white; box-shadow: 0 12px 28px rgba(0,0,0,0.04); padding: 2rem 1.5rem; height: 100%; transition: transform 0.2s; }
+        .step-card:hover { transform: translateY(-5px); }
+        .step-number { width: 48px; height: 48px; background: var(--primary-green); color: white; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.5rem; margin-bottom: 1.5rem; }
+        .footer { background: #1a2e1f; color: #adb5bd; padding: 2.5rem 0; margin-top: 4rem; }
+        .footer a { color: #dee2e6; text-decoration: none; }
+
+        /* 标签页样式优化：激活态绿色背景白字，未激活态浅灰背景深色字 */
+        .nav-pills .nav-link {
+            color: #333;
+            background-color: #f1f3f5;
+            border-radius: 40px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            margin: 0 0.5rem;
+            transition: all 0.2s;
+        }
+        .nav-pills .nav-link:hover {
+            background-color: #e0e7e2;
+            color: var(--primary-green);
+        }
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-green) !important;
+            color: white !important;
+            box-shadow: 0 8px 16px rgba(30,142,62,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}"><i class="bi bi-tree-fill" style="color: var(--primary-green);"></i> 智汇<span>碳田</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{{ url_for('process') }}">操作流程</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('research') }}">农业碳汇研究</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">其他</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('policy') }}">政策资讯</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('carbon_price') }}">碳价行情</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('faq') }}">常见问题</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-login me-2">登录</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-register">注册</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="section-title">操作流程</h1>
+        <p class="section-subtitle fs-5 text-secondary">简单三步，开启您的碳汇之旅</p>
+    </div>
+</section>
+
+<section class="container mb-5">
+    <!-- 标签页导航，激活状态现在非常明显 -->
+    <ul class="nav nav-pills justify-content-center mb-5" id="processTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="farmer-tab" data-bs-toggle="tab" data-bs-target="#farmer" type="button" role="tab"><i class="bi bi-person me-1"></i>农户端流程</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="admin-tab" data-bs-toggle="tab" data-bs-target="#admin" type="button" role="tab"><i class="bi bi-shield-shaded me-1"></i>管理端流程</button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+        <!-- 农户端流程 -->
+        <div class="tab-pane fade show active" id="farmer" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h5 class="fw-bold mb-3">实名注册</h5>
+                        <p class="text-secondary">填写姓名、身份证、种植面积、作物类型及所在省份，完成实名认证，建立个人碳汇档案。</p>
+                        <i class="bi bi-person-check fs-1 text-success opacity-50"></i>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h5 class="fw-bold mb-3">AI智能记录</h5>
+                        <p class="text-secondary">上传田间照片，AI自动识别农事类型（耕地、施肥、秸秆还田等），实时计算碳汇量。支持手写签名确认。</p>
+                        <i class="bi bi-camera fs-1 text-success opacity-50"></i>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h5 class="fw-bold mb-3">查看报告</h5>
+                        <p class="text-secondary">在仪表盘查看累计碳汇、趋势图表，一键导出PDF碳汇报告，随时掌握绿色贡献。</p>
+                        <i class="bi bi-file-earmark-pdf fs-1 text-success opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="{{ url_for('auth.register') }}" class="btn btn-success btn-lg px-5 py-3 rounded-pill shadow">立即注册，开始体验 <i class="bi bi-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+
+        <!-- 管理端流程 -->
+        <div class="tab-pane fade" id="admin" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <h5 class="fw-bold mb-3">登录大屏</h5>
+                        <p class="text-secondary">管理员登录后进入数据总览大屏，实时查看农户总数、碳汇总量、核证通过率及全国热力分布。</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <h5 class="fw-bold mb-3">核证记录</h5>
+                        <p class="text-secondary">审核农户提交的图片、签名及AI识别结果，可“通过”或“打回并填写原因”。</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <h5 class="fw-bold mb-3">区块链存证</h5>
+                        <p class="text-secondary">核证通过后，系统自动生成SHA256哈希并上链存证，确保数据不可篡改，支持随时验证。</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <h5 class="fw-bold mb-3">数据导出</h5>
+                        <p class="text-secondary">可一键导出碳汇明细Excel报表，便于审计与第三方对接；同时管理公告与操作日志。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <p class="text-muted">管理员账号由系统统一分配，如需演示请联系团队。</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h4 class="text-white fw-bold mb-3"><i class="bi bi-tree-fill"></i> 智汇碳田</h4>
+                <p class="text-secondary">科技赋能农业碳汇，让每一份绿色贡献都被看见。</p>
+            </div>
+            <div class="col-md-7 text-md-end">
+                <p><a href="{{ url_for('about') }}">关于我们</a> · <a href="{{ url_for('process') }}">操作流程</a> · <a href="{{ url_for('research') }}">碳汇研究</a> · <a href="{{ url_for('privacy') }}">隐私条款</a></p>
+                <p class="mt-4 text-secondary small">© 2026 智汇碳田 · 智慧农业碳汇与AI核证平台</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

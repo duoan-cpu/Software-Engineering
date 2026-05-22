@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>农业碳汇研究 - 智汇碳田</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-green: #1E8E3E; --primary-blue: #0F52BA; --bg-light: #f6faf7; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+        .navbar { padding: 1rem 0; background: rgba(255,255,255,0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.03); }
+        .navbar-brand { font-weight: 700; font-size: 1.6rem; color: var(--primary-green) !important; }
+        .navbar-brand span { color: var(--primary-blue); }
+        .nav-link { font-weight: 500; color: #333 !important; margin: 0 0.5rem; }
+        .nav-link:hover { color: var(--primary-green) !important; }
+        .nav-link.active { color: var(--primary-green) !important; border-bottom: 2px solid var(--primary-green); }
+        .btn-login { border: 1.5px solid var(--primary-green); color: var(--primary-green); font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .btn-login:hover { background: var(--primary-green); color: white !important; }
+        .btn-register { background: var(--primary-green); color: white; font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .page-header { background: linear-gradient(145deg, #f9fffb 0%, #eef9f1 100%); padding: 4rem 0 2rem; margin-bottom: 3rem; }
+        .section-title { font-weight: 700; font-size: 2.5rem; margin-bottom: 1rem; color: #1a2e1f; }
+        .card-knowledge { border: none; border-radius: 24px; background: white; box-shadow: 0 12px 28px rgba(0,0,0,0.04); padding: 2rem; height: 100%; }
+        .factor-table th { background-color: var(--primary-green); color: white; font-weight: 600; }
+        .footer { background: #1a2e1f; color: #adb5bd; padding: 2.5rem 0; margin-top: 4rem; }
+        .footer a { color: #dee2e6; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}"><i class="bi bi-tree-fill" style="color: var(--primary-green);"></i> 智汇<span>碳田</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('process') }}">操作流程</a></li>
+                <li class="nav-item"><a class="nav-link active" href="{{ url_for('research') }}">农业碳汇研究</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">其他</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('policy') }}">政策资讯</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('carbon_price') }}">碳价行情</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('faq') }}">常见问题</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-login me-2">登录</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-register">注册</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="section-title">农业碳汇研究</h1>
+        <p class="section-subtitle fs-5 text-secondary">了解碳汇科学，助力绿色农业</p>
+    </div>
+</section>
+
+<section class="container mb-5">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card-knowledge">
+                <h4 class="fw-bold mb-4"><i class="bi bi-book me-2 text-success"></i>什么是农业碳汇？</h4>
+                <p>农业碳汇是指通过农业生产活动（如种植业、土壤管理、林业等）吸收并固定大气中的二氧化碳，从而减少温室气体浓度的过程与能力。常见的农业碳汇途径包括：</p>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>秸秆还田</strong>：将作物秸秆粉碎后翻压入土，增加土壤有机碳。</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>保护性耕作</strong>：少耕、免耕，减少土壤扰动，降低碳流失。</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>有机肥施用</strong>：替代部分化肥，减少合成氮肥产生的N₂O排放。</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> <strong>农林复合经营</strong>：田间种植树木或灌木，增加生物量固碳。</li>
+                </ul>
+                <p class="mt-3">农业碳汇项目产生的减排量可进入碳市场交易，为农户带来额外经济收益，同时改善土壤健康、保护生态环境。</p>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card-knowledge">
+                <h5 class="fw-bold mb-3"><i class="bi bi-calculator me-2 text-primary"></i>碳汇系数速查表</h5>
+                <table class="table table-bordered factor-table">
+                    <thead>
+                        <tr><th>农事类型</th><th>碳汇系数 (吨CO₂e/亩)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>秸秆还田</td><td class="fw-bold text-success">+0.030</td></tr>
+                        <tr><td>深翻</td><td class="fw-bold text-success">+0.015</td></tr>
+                        <tr><td>耕地</td><td class="text-success">+0.002</td></tr>
+                        <tr><td>播种</td><td class="text-success">+0.001</td></tr>
+                        <tr><td>灌溉</td><td class="text-success">+0.001</td></tr>
+                        <tr><td>施肥</td><td class="text-danger">-0.005</td></tr>
+                    </tbody>
+                </table>
+                <p class="small text-muted mt-2">* 负值表示碳排放，需注意减量。</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-md-6">
+            <div class="card-knowledge">
+                <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart-line me-2 text-warning"></i>前沿研究动态</h5>
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item border-0 px-0">
+                        <h6 class="fw-bold">AI遥感估算农田碳汇</h6>
+                        <p class="text-secondary small">结合卫星影像与深度学习，实现大范围农田碳汇的动态监测与估算。</p>
+                    </div>
+                    <div class="list-group-item border-0 px-0">
+                        <h6 class="fw-bold">生物炭改良土壤增汇</h6>
+                        <p class="text-secondary small">生物炭施入土壤后可稳定固碳数百年，同时改善土壤肥力。</p>
+                    </div>
+                    <div class="list-group-item border-0 px-0">
+                        <h6 class="fw-bold">农业碳汇方法学开发</h6>
+                        <p class="text-secondary small">针对不同作物与种植模式，开发可监测、可报告、可核查（MRV）的碳汇核算方法。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card-knowledge">
+                <h5 class="fw-bold mb-3"><i class="bi bi-file-earmark-text me-2 text-info"></i>相关政策文件</h5>
+                <ul class="list-unstyled">
+                    <li class="mb-3"><i class="bi bi-file-pdf text-danger me-2"></i>《农业农村减排固碳实施方案》 (2023)</li>
+                    <li class="mb-3"><i class="bi bi-file-pdf text-danger me-2"></i>《碳排放权交易管理办法（试行）》 (2021)</li>
+                    <li class="mb-3"><i class="bi bi-file-pdf text-danger me-2"></i>《关于完整准确全面贯彻新发展理念做好碳达峰碳中和工作的意见》 (2021)</li>
+                    <li class="mb-3"><i class="bi bi-file-pdf text-danger me-2"></i>《温室气体自愿减排交易管理暂行办法》 (2012)</li>
+                </ul>
+                <a href="{{ url_for('policy') }}" class="btn btn-outline-success btn-sm rounded-pill">查看更多政策 <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h4 class="text-white fw-bold mb-3"><i class="bi bi-tree-fill"></i> 智汇碳田</h4>
+                <p class="text-secondary">科技赋能农业碳汇，让每一份绿色贡献都被看见。</p>
+            </div>
+            <div class="col-md-7 text-md-end">
+                <p><a href="{{ url_for('about') }}">关于我们</a> · <a href="{{ url_for('process') }}">操作流程</a> · <a href="{{ url_for('research') }}">碳汇研究</a> · <a href="{{ url_for('privacy') }}">隐私条款</a></p>
+                <p class="mt-4 text-secondary small">© 2026 智汇碳田 · 智慧农业碳汇与AI核证平台</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

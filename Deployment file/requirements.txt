@@ -1,0 +1,14 @@
+# requirements.txt
+Flask==2.3.3
+pyodbc==5.0.1
+Werkzeug==2.3.7
+pandas==2.0.3
+openpyxl==3.1.2
+requests==2.31.0
+baidu-aip==4.16.13
+chardet==5.2.0
+torch==2.0.1
+torchvision==0.15.2
+Pillow==10.0.0
+reportlab==4.0.4
+gunicorn==21.2.0

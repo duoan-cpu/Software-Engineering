@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问题 - 智汇碳田</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-green: #1E8E3E; --primary-blue: #0F52BA; --bg-light: #f6faf7; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+        .navbar { padding: 1rem 0; background: rgba(255,255,255,0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.03); }
+        .navbar-brand { font-weight: 700; font-size: 1.6rem; color: var(--primary-green) !important; }
+        .navbar-brand span { color: var(--primary-blue); }
+        .nav-link { font-weight: 500; color: #333 !important; margin: 0 0.5rem; }
+        .nav-link:hover { color: var(--primary-green) !important; }
+        .btn-login { border: 1.5px solid var(--primary-green); color: var(--primary-green); font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .btn-login:hover { background: var(--primary-green); color: white !important; }
+        .btn-register { background: var(--primary-green); color: white; font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .page-header { background: linear-gradient(145deg, #f9fffb 0%, #eef9f1 100%); padding: 4rem 0 2rem; margin-bottom: 3rem; }
+        .section-title { font-weight: 700; font-size: 2.5rem; margin-bottom: 1rem; color: #1a2e1f; }
+        .faq-category-card { border: none; border-radius: 20px; background: white; box-shadow: 0 8px 20px rgba(0,0,0,0.04); padding: 1.5rem; text-align: center; transition: all 0.2s; }
+        .faq-category-card:hover { background: var(--primary-green); color: white; }
+        .faq-category-card:hover i, .faq-category-card:hover h5 { color: white !important; }
+        .accordion-button { font-weight: 600; background: white; border-radius: 16px !important; }
+        .accordion-button:not(.collapsed) { color: var(--primary-green); background: rgba(30,142,62,0.04); }
+        .footer { background: #1a2e1f; color: #adb5bd; padding: 2.5rem 0; margin-top: 4rem; }
+        .footer a { color: #dee2e6; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}"><i class="bi bi-tree-fill" style="color: var(--primary-green);"></i> 智汇<span>碳田</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('process') }}">操作流程</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('research') }}">农业碳汇研究</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">其他</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{{ url_for('policy') }}">政策资讯</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('carbon_price') }}">碳价行情</a></li>
+                        <li><a class="dropdown-item active" href="{{ url_for('faq') }}">常见问题</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-login me-2">登录</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-register">注册</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="section-title">常见问题</h1>
+        <p class="section-subtitle fs-5 text-secondary">快速解答您的疑惑</p>
+    </div>
+</section>
+
+<section class="container mb-5">
+    <!-- 分类快速导航 -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="faq-category-card">
+                <i class="bi bi-person-check fs-1" style="color: var(--primary-green);"></i>
+                <h5 class="fw-bold mt-3">账户与认证</h5>
+                <p class="small mb-0">注册、登录、实名认证</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="faq-category-card">
+                <i class="bi bi-camera fs-1" style="color: var(--primary-green);"></i>
+                <h5 class="fw-bold mt-3">AI识别与碳汇</h5>
+                <p class="small mb-0">拍照识别、碳汇计算</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="faq-category-card">
+                <i class="bi bi-shield-check fs-1" style="color: var(--primary-green);"></i>
+                <h5 class="fw-bold mt-3">核证与存证</h5>
+                <p class="small mb-0">审核流程、区块链</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="faq-category-card">
+                <i class="bi bi-file-earmark-pdf fs-1" style="color: var(--primary-green);"></i>
+                <h5 class="fw-bold mt-3">报告与收益</h5>
+                <p class="small mb-0">碳汇报告、碳交易</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 问题列表 -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="accordion" id="faqAccordion">
+                <div class="accordion-item border-0 mb-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            <i class="bi bi-question-circle-fill text-success me-2"></i> 什么是农业碳汇？我如何参与？
+                        </button>
+                    </h2>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            农业碳汇是指通过农业生产活动（如秸秆还田、保护性耕作等）吸收并固定大气中的二氧化碳。您只需在平台注册认证后，上传农事记录照片，系统将自动识别并核算碳汇量，核证通过后即可获得碳汇凭证。
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item border-0 mb-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            <i class="bi bi-question-circle-fill text-success me-2"></i> 上传的图片有什么要求？AI识别不准怎么办？
+                        </button>
+                    </h2>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            请拍摄清晰的田间作业场景，尽量包含农作物或农机具。系统支持JPG、PNG格式。如果AI识别有误，您可以在提交前手动修改农事类型，或重新拍照上传。我们的AI模型持续优化中。
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item border-0 mb-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            <i class="bi bi-question-circle-fill text-success me-2"></i> 碳汇量是如何计算的？系数依据是什么？
+                        </button>
+                    </h2>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            基于农业农村部《农业农村减排固碳实施方案》推荐的碳汇系数，结合您的种植面积和AI识别的农事类型自动计算。具体系数可在“农业碳汇研究”页面查看。所有系数均参考国家行业标准。
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item border-0 mb-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                            <i class="bi bi-question-circle-fill text-success me-2"></i> 区块链存证是什么意思？我的数据安全吗？
+                        </button>
+                    </h2>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            您的碳汇记录核证通过后，系统会生成唯一的SHA256哈希指纹并存入区块链存证表，任何修改都会导致哈希不匹配。您可在记录详情中点击“验证”按钮随时查验。原始图片存储于加密服务器，仅管理员在核证时可查看。
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item border-0 mb-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                            <i class="bi bi-question-circle-fill text-success me-2"></i> 碳汇报告如何导出？能用来交易吗？
+                        </button>
+                    </h2>
+                    <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            登录后进入“碳汇管理”页面或仪表盘，点击“下载碳汇报告”按钮即可生成PDF。该报告可作为您参与碳普惠或碳交易的初步凭证。具体交易需通过当地碳交易所或授权机构进行，本平台提供数据存证支持。
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item border-0 mb-3">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                            <i class="bi bi-question-circle-fill text-success me-2"></i> 忘记密码或账号异常怎么办？
+                        </button>
+                    </h2>
+                    <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-secondary">
+                            当前版本暂支持自助找回密码。如需重置密码或处理账号异常，请联系管理员或发送邮件至 contact@zhihuitantian.com，我们将尽快协助您处理。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <p class="text-muted">未找到您的问题？</p>
+                <a href="#" class="btn btn-outline-success rounded-pill px-4"><i class="bi bi-envelope me-2"></i>联系客服</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h4 class="text-white fw-bold mb-3"><i class="bi bi-tree-fill"></i> 智汇碳田</h4>
+                <p class="text-secondary">科技赋能农业碳汇，让每一份绿色贡献都被看见。</p>
+            </div>
+            <div class="col-md-7 text-md-end">
+                <p><a href="{{ url_for('about') }}">关于我们</a> · <a href="{{ url_for('process') }}">操作流程</a> · <a href="{{ url_for('research') }}">碳汇研究</a> · <a href="{{ url_for('privacy') }}">隐私条款</a></p>
+                <p class="mt-4 text-secondary small">© 2026 智汇碳田 · 智慧农业碳汇与AI核证平台</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

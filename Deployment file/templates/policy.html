@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>政策资讯 - 智汇碳田</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-green: #1E8E3E; --primary-blue: #0F52BA; --bg-light: #f6faf7; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+        .navbar { padding: 1rem 0; background: rgba(255,255,255,0.95); box-shadow: 0 2px 20px rgba(0,0,0,0.03); }
+        .navbar-brand { font-weight: 700; font-size: 1.6rem; color: var(--primary-green) !important; }
+        .navbar-brand span { color: var(--primary-blue); }
+        .nav-link { font-weight: 500; color: #333 !important; margin: 0 0.5rem; }
+        .nav-link:hover { color: var(--primary-green) !important; }
+        .btn-login { border: 1.5px solid var(--primary-green); color: var(--primary-green); font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .btn-login:hover { background: var(--primary-green); color: white !important; }
+        .btn-register { background: var(--primary-green); color: white; font-weight: 600; padding: 0.5rem 1.8rem; border-radius: 40px; }
+        .page-header { background: linear-gradient(145deg, #f9fffb 0%, #eef9f1 100%); padding: 4rem 0 2rem; margin-bottom: 3rem; }
+        .section-title { font-weight: 700; font-size: 2.5rem; margin-bottom: 1rem; color: #1a2e1f; }
+        .policy-card { border: none; border-radius: 24px; background: white; box-shadow: 0 12px 28px rgba(0,0,0,0.04); padding: 2rem; height: 100%; transition: all 0.2s; }
+        .policy-card:hover { box-shadow: 0 24px 40px rgba(0,0,0,0.08); }
+        .policy-tag { background: var(--primary-green); color: white; border-radius: 40px; padding: 0.25rem 1.2rem; font-size: 0.85rem; font-weight: 600; display: inline-block; }
+        .footer { background: #1a2e1f; color: #adb5bd; padding: 2.5rem 0; margin-top: 4rem; }
+        .footer a { color: #dee2e6; text-decoration: none; }
+        .article-img { border-radius: 20px; background: linear-gradient(145deg, #e8f5e9, #c8e6c9); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .article-img img { width: 100%; height: 100%; object-fit: contain; background: #f8fbf8; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="{{ url_for('index') }}"><i class="bi bi-tree-fill" style="color: var(--primary-green);"></i> 智汇<span>碳田</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">关于我们</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('process') }}">操作流程</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ url_for('research') }}">农业碳汇研究</a></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown">其他</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item active" href="{{ url_for('policy') }}">政策资讯</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('carbon_price') }}">碳价行情</a></li>
+                        <li><a class="dropdown-item" href="{{ url_for('faq') }}">常见问题</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="d-flex">
+                <a href="{{ url_for('auth.login') }}" class="btn btn-login me-2">登录</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-register">注册</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="section-title">政策资讯</h1>
+        <p class="section-subtitle fs-5 text-secondary">最新农业碳汇与双碳政策深度解读</p>
+    </div>
+</section>
+
+<section class="container mb-5">
+    <div class="row g-4">
+        <!-- 置顶文章：农业农村部实施方案 -->
+        <div class="col-12">
+            <div class="policy-card">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <span class="policy-tag mb-3">深度解读 · 国家级</span>
+                        <h3 class="fw-bold mt-3">农业农村减排固碳实施方案：农业如何成为碳汇主力军？</h3>
+                        <p class="text-secondary">2022年6月，农业农村部与国家发展改革委联合印发《农业农村减排固碳实施方案》，明确提出到2025年，农业减排固碳与粮食安全协同格局基本建立。方案部署了种植业节能减排、畜牧业减排降碳、渔业减排增汇、农田固碳扩容、农机节能减排、可再生能源替代六大重点任务。其中秸秆还田、保护性耕作、有机肥替代化肥等措施被列为优先推广技术。预计到2030年，全国农田土壤有机碳储量将增加3.5亿吨，相当于吸收12.8亿吨二氧化碳。这一政策为农业碳汇项目开发提供了明确的方法学依据和资金支持方向。</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <i class="bi bi-calendar3 me-2 text-success"></i><span class="text-muted">2026-04-20</span>
+                            <span class="mx-3">·</span>
+                            <i class="bi bi-eye me-2 text-success"></i><span class="text-muted">2.3k 阅读</span>
+                            <span class="mx-3">·</span>
+                            <a href="https://www.moa.gov.cn/govpublic/KJJYS/202206/t20220630_6403715.htm" target="_blank" class="text-success fw-semibold">阅读原文 <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="article-img" style="height: 200px;">
+                            <img src="{{ url_for('static', filename='images/policy_nyb.jpg') }}" alt="农业农村部实施方案" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(145deg, #e8f5e9, #c8e6c9);">
+                                <i class="bi bi-file-earmark-text" style="font-size: 4rem;"></i>
+                                <span class="ms-3 fw-bold">农业农村部令</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 政策卡片 1：碳排放权交易条例 -->
+        <div class="col-md-6">
+            <div class="policy-card">
+                <div class="article-img mb-3" style="height: 160px;">
+                    <img src="{{ url_for('static', filename='images/policy_ceer.jpg') }}" alt="碳排放权交易" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(145deg, #e3f2fd, #bbdefb);">
+                        <i class="bi bi-building" style="font-size: 3rem; color: var(--primary-blue);"></i>
+                        <span class="ms-3 fw-bold">生态环境部</span>
+                    </div>
+                </div>
+                <span class="policy-tag mb-2">碳市场</span>
+                <h5 class="fw-bold mt-3">碳排放权交易管理暂行条例施行，农业CCER重启在即</h5>
+                <p class="text-secondary">国务院公布的《碳排放权交易管理暂行条例》自2024年5月1日起施行。条例明确了碳排放权的法律属性，并重新启动了国家核证自愿减排量（CCER）的备案申请。农业领域的方法学如保护性耕作、稻田甲烷减排等有望纳入第一批备案清单，为农户参与碳交易打开通道。</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>2026-04-18</small>
+                    <a href="http://big5.www.gov.cn/gate/big5/www.gov.cn/gongbao/2024/issue_11186/202402/content_6934549.html" target="_blank" class="text-success fw-semibold">阅读原文 <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 政策卡片 2：湖北碳普惠（地方政策配图：policy_hubei.jpg） -->
+        <div class="col-md-6">
+            <div class="policy-card">
+                <div class="article-img mb-3" style="height: 160px;">
+                    <img src="{{ url_for('static', filename='images/policy_hubei.jpg') }}" alt="湖北碳普惠" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(145deg, #fff3e0, #ffe0b2);">
+                        <i class="bi bi-map" style="font-size: 3rem; color: #e65100;"></i>
+                        <span class="ms-3 fw-bold">地方试点</span>
+                    </div>
+                </div>
+                <span class="policy-tag mb-2" style="background: var(--primary-blue);">地方政策</span>
+                <h5 class="fw-bold mt-3">湖北省出台农业碳普惠管理办法，秸秆还田可兑换碳积分</h5>
+                <p class="text-secondary">湖北省生态环境厅等八部门联合发布《湖北省碳普惠管理办法（试行）》，明确将秸秆还田、有机肥施用、稻田节水灌溉等低碳农事行为纳入碳普惠体系。农户通过"智汇碳田"等平台申报核证后，可获得相应碳积分，积分可兑换农资优惠券或直接进入碳市场交易。</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>2026-04-15</small>
+                    <a href="https://www.ehs.cn/law/134744.html" target="_blank" class="text-success fw-semibold">阅读原文 <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 政策卡片 3：土壤固碳技术规范 -->
+        <div class="col-md-6">
+            <div class="policy-card">
+                <div class="article-img mb-3" style="height: 160px;">
+                    <img src="{{ url_for('static', filename='images/policy_soil.jpg') }}" alt="土壤固碳技术规范" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(145deg, #f3e5f5, #e1bee7);">
+                        <i class="bi bi-cpu" style="font-size: 3rem; color: #8e24aa;"></i>
+                        <span class="ms-3 fw-bold">技术标准</span>
+                    </div>
+                </div>
+                <span class="policy-tag mb-2" style="background: #6c757d;">行业标准</span>
+                <h5 class="fw-bold mt-3">农田土壤固碳核算技术规范：AI核证获认可</h5>
+                <p class="text-secondary">农业农村部发布的《NY/T 4198-2022 农田土壤固碳核算技术规范》已正式实施。规范首次明确了基于遥感与AI图像识别的农事行为辅助核证方法，为"智汇碳田"等数字化平台的应用提供了标准支撑。这意味着通过AI识别农事照片并计算碳汇量的方式已获得官方认可。</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>2026-04-10</small>
+                    <span class="text-success fw-semibold">标准已实施</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 政策卡片 4：欧盟CBAM -->
+        <div class="col-md-6">
+            <div class="policy-card">
+                <div class="article-img mb-3" style="height: 160px;">
+                    <img src="{{ url_for('static', filename='images/policy_cbam.jpg') }}" alt="欧盟CBAM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; background: linear-gradient(145deg, #e0f2f1, #b2dfdb);">
+                        <i class="bi bi-globe2" style="font-size: 3rem; color: #00695c;"></i>
+                        <span class="ms-3 fw-bold">国际视野</span>
+                    </div>
+                </div>
+                <span class="policy-tag mb-2" style="background: #00695c;">国际动态</span>
+                <h5 class="fw-bold mt-3">欧盟碳边境调节机制（CBAM）正式实施，绿色农产品出口迎新机遇</h5>
+                <p class="text-secondary">欧盟碳边境调节机制（CBAM）已于2026年正式进入实施阶段，要求进口钢铁、水泥、铝、化肥等产品报告生产过程中的碳足迹并购买CBAM凭证。虽然目前农产品尚未被直接纳入征税范围，但化肥成本的上升已间接影响农业生产。随着全球碳定价趋势发展，采用低碳种植方式的农产品未来在国际贸易中将更具竞争优势。</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>2026-04-05</small>
+                    <a href="https://agrinfo.eu/book-of-reports/review-of-eu-carbon-border-adjustment-mechanism-cbam/" target="_blank" class="text-success fw-semibold">阅读原文 <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <h4 class="text-white fw-bold mb-3"><i class="bi bi-tree-fill"></i> 智汇碳田</h4>
+                <p class="text-secondary">科技赋能农业碳汇，让每一份绿色贡献都被看见。</p>
+            </div>
+            <div class="col-md-7 text-md-end">
+                <p><a href="{{ url_for('about') }}">关于我们</a> · <a href="{{ url_for('process') }}">操作流程</a> · <a href="{{ url_for('research') }}">碳汇研究</a> · <a href="{{ url_for('privacy') }}">隐私条款</a></p>
+                <p class="mt-4 text-secondary small">© 2026 智汇碳田 · 智慧农业碳汇与AI核证平台</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

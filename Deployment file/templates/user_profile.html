@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}个人资料 - 智慧碳汇{% endblock %}
+{% block content %}
+<div class="row">
+    <div class="col-lg-6 mb-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0">
+                <h5><i class="bi bi-person-badge"></i> 实名认证信息</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">真实姓名</label>
+                        <input type="text" name="real_name" class="form-control" value="{{ user.real_name or '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">身份证号</label>
+                        <input type="text" name="id_card" class="form-control" value="{{ user.id_card or '' }}" pattern="\d{17}[\dXx]?" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">种植面积（亩）</label>
+                        <input type="number" step="0.01" name="plant_area" class="form-control" value="{{ user.plant_area or '' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">所在省份 *</label>
+                        <select name="province" class="form-select" required>
+                            <option value="">-- 请选择 --</option>
+                            <option value="北京" {% if user.province=='北京' %}selected{% endif %}>北京</option>
+                            <option value="天津" {% if user.province=='天津' %}selected{% endif %}>天津</option>
+                            <option value="上海" {% if user.province=='上海' %}selected{% endif %}>上海</option>
+                            <option value="重庆" {% if user.province=='重庆' %}selected{% endif %}>重庆</option>
+                            <option value="河北" {% if user.province=='河北' %}selected{% endif %}>河北</option>
+                            <option value="山西" {% if user.province=='山西' %}selected{% endif %}>山西</option>
+                            <option value="辽宁" {% if user.province=='辽宁' %}selected{% endif %}>辽宁</option>
+                            <option value="吉林" {% if user.province=='吉林' %}selected{% endif %}>吉林</option>
+                            <option value="黑龙江" {% if user.province=='黑龙江' %}selected{% endif %}>黑龙江</option>
+                            <option value="江苏" {% if user.province=='江苏' %}selected{% endif %}>江苏</option>
+                            <option value="浙江" {% if user.province=='浙江' %}selected{% endif %}>浙江</option>
+                            <option value="安徽" {% if user.province=='安徽' %}selected{% endif %}>安徽</option>
+                            <option value="福建" {% if user.province=='福建' %}selected{% endif %}>福建</option>
+                            <option value="江西" {% if user.province=='江西' %}selected{% endif %}>江西</option>
+                            <option value="山东" {% if user.province=='山东' %}selected{% endif %}>山东</option>
+                            <option value="河南" {% if user.province=='河南' %}selected{% endif %}>河南</option>
+                            <option value="湖北" {% if user.province=='湖北' %}selected{% endif %}>湖北</option>
+                            <option value="湖南" {% if user.province=='湖南' %}selected{% endif %}>湖南</option>
+                            <option value="广东" {% if user.province=='广东' %}selected{% endif %}>广东</option>
+                            <option value="海南" {% if user.province=='海南' %}selected{% endif %}>海南</option>
+                            <option value="四川" {% if user.province=='四川' %}selected{% endif %}>四川</option>
+                            <option value="贵州" {% if user.province=='贵州' %}selected{% endif %}>贵州</option>
+                            <option value="云南" {% if user.province=='云南' %}selected{% endif %}>云南</option>
+                            <option value="陕西" {% if user.province=='陕西' %}selected{% endif %}>陕西</option>
+                            <option value="甘肃" {% if user.province=='甘肃' %}selected{% endif %}>甘肃</option>
+                            <option value="青海" {% if user.province=='青海' %}selected{% endif %}>青海</option>
+                            <option value="台湾" {% if user.province=='台湾' %}selected{% endif %}>台湾</option>
+                            <option value="内蒙古" {% if user.province=='内蒙古' %}selected{% endif %}>内蒙古</option>
+                            <option value="广西" {% if user.province=='广西' %}selected{% endif %}>广西</option>
+                            <option value="西藏" {% if user.province=='西藏' %}selected{% endif %}>西藏</option>
+                            <option value="宁夏" {% if user.province=='宁夏' %}selected{% endif %}>宁夏</option>
+                            <option value="新疆" {% if user.province=='新疆' %}selected{% endif %}>新疆</option>
+                            <option value="香港" {% if user.province=='香港' %}selected{% endif %}>香港</option>
+                            <option value="澳门" {% if user.province=='澳门' %}selected{% endif %}>澳门</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">主要作物</label>
+                        <select name="crop_type" class="form-select">
+                            <option value="水稻" {% if user.crop_type=='水稻' %}selected{% endif %}>水稻</option>
+                            <option value="小麦" {% if user.crop_type=='小麦' %}selected{% endif %}>小麦</option>
+                            <option value="玉米" {% if user.crop_type=='玉米' %}selected{% endif %}>玉米</option>
+                            <option value="大豆" {% if user.crop_type=='大豆' %}selected{% endif %}>大豆</option>
+                            <option value="蔬菜" {% if user.crop_type=='蔬菜' %}selected{% endif %}>蔬菜</option>
+                            <option value="果树" {% if user.crop_type=='果树' %}selected{% endif %}>果树</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success">保存认证信息</button>
+                    {% if user.is_verified %}
+                    <span class="badge bg-success ms-2"><i class="bi bi-check-lg"></i> 已认证</span>
+                    {% else %}
+                    <span class="badge bg-warning ms-2">待认证</span>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white border-0">
+                <h5><i class="bi bi-key"></i> 修改密码</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('auth.change_password') }}">
+                    <div class="mb-3">
+                        <label class="form-label">原密码</label>
+                        <input type="password" name="old_password" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">新密码</label>
+                        <input type="password" name="new_password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">更新密码</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white border-0">
+                <h5><i class="bi bi-info-circle"></i> 账户信息</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>用户名：</strong> {{ user.username }}</p>
+                <p><strong>角色：</strong> 农户</p>
+                <p><strong>注册时间：</strong> {{ user.created_at.strftime('%Y-%m-%d') if user.created_at else '' }}</p>
+                <p><strong>所在省份：</strong> {{ user.province or '未设置' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
